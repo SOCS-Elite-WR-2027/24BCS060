@@ -1,0 +1,154 @@
+# ClassConnect – Parent-Teacher Communication App
+
+## 1. Project Overview
+
+**ClassConnect** is a Flutter-based mobile application designed to improve communication between teachers and parents. It provides a common platform where teachers can share academic updates, homework, attendance details, announcements, and student progress with parents.
+
+The application aims to make communication between schools and parents easier, faster, and more organized.
+
+## 2. Problem Statement
+
+Traditional communication between teachers and parents often depends on physical meetings, phone calls, or paper notices. These methods can cause delays and make it difficult for parents to stay updated about their children's academic activities.
+
+ClassConnect aims to solve this problem by providing a centralized digital platform for parent-teacher communication.
+
+## 3. Objectives
+
+- Improve communication between teachers and parents.
+- Provide easy access to homework and school announcements.
+- Help parents monitor student attendance and academic progress.
+- Enable teachers to share student performance remarks.
+- Provide a user-friendly interface for both teachers and parents.
+
+## 4. Key Features
+
+The application is designed to support the following features:
+
+- **Teacher and Parent Roles:** Separate interfaces for teachers and parents.
+- **Dashboard:** Access important academic information.
+- **Homework Management:** View and share homework updates.
+- **Notices and Announcements:** Share important school information.
+- **Attendance:** Access student attendance information.
+- **Progress Remarks:** Share student performance feedback.
+- **Messaging:** Support communication between teachers and parents.
+- **Meeting Requests:** Request parent-teacher meetings.
+- **Language Translation:** Support communication across languages.
+- **Search:** Find relevant information easily.
+- **Profile Settings:** Manage user profile preferences.
+- **Light and Dark Mode:** Support different display themes.
+
+## 5. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Flutter | Application development |
+| Dart | Programming language |
+| Material Design 3 | User interface design |
+| Git | Version control |
+| GitHub | Source code management |
+
+## 6. Project Structure
+
+```text
+Common-Template/
+│
+├── Source-Code/
+│   ├── lib/
+│   │   ├── models/
+│   │   ├── screens/
+│   │   ├── services/
+│   │   ├── state/
+│   │   ├── theme/
+│   │   ├── widgets/
+│   │   └── [seed data]
+│   │
+│   ├── android/
+│   ├── web/
+│   ├── test/
+│   └── pubspec.yaml
+│
+└── README.md
+```
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/12Swathi12/classconnect.git
+```
+
+### Step 2: Navigate to the Flutter Project
+
+```bash
+cd Common-Template/Source-Code
+```
+
+If you cloned the personal repository directly, navigate to its corresponding `Source-Code` folder.
+
+### Step 3: Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### Step 4: Run the Application
+
+For Android:
+
+```bash
+flutter run
+```
+
+For Web:
+
+```bash
+flutter run -d chrome
+```
+
+Alternatively, run using a web server:
+
+```bash
+flutter run -d web-server --web-port=8080 --web-hostname=0.0.0.0
+```
+
+## 8. Build APK
+
+To generate a release APK:
+
+```bash
+flutter build apk --release
+```
+
+The generated APK will be available in:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+## 9. Future Enhancements
+
+- Implement secure user authentication.
+- Integrate a database for storing student information.
+- Add real-time notifications.
+- Improve messaging functionality.
+- Provide detailed academic performance reports.
+
+## 10. Conclusion
+
+ClassConnect aims to bridge the communication gap between parents and teachers through a centralized digital platform. By bringing academic updates, attendance, homework, announcements, and student progress together, the application helps create a more connected and informed educational environment.
+
+---
+
+**Project Name:** ClassConnect  
+**Platform:** Android and Web  
+**Framework:** Flutter  
+**Language:** Dart  
+**Repository:** https://github.com/12Swathi12/classconnect
