@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f323590] - 2026-12-30 11:39:00 IST
+
+- **Progression**: `ae0837c` --> `1d14b62` --> `85540a4` --> `f323590`
+- **Old Commit Hash**: `ae0837c`
+- **New Commit Hash**: `f323590`
+- **Timestamp (IST)**: `2026-12-30 11:39:00 IST`
+- **Commit Message**: `feat: add subject-wise staff directory and complete homework/meeting/search flows`
+
+### Progression Summary
+Added `StaffDirectoryScreen` with searchable subject-wise teacher contacts (room, email, phone, office hours, Message, Request Meeting) and linked it from `ParentDashboardScreen`.
+Completed full Homework Management (add, edit, delete, class/subject dropdowns, due date/time picker, search & filters), Meeting Management (date/time pickers, approve/decline/reschedule/cancel with confirmation), and Global Search (6 categories, filter chips, recent search history, clear history).
+
+---
+
 ## [ae0837c] - 2026-12-28 11:32:00 IST
 
 - **Progression**: `f46f875` --> `fa75824` --> `ae0837c`
