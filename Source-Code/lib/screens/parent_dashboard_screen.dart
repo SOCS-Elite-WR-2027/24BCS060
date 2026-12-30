@@ -6,6 +6,7 @@ import '../widgets/role_badge.dart';
 import '../widgets/summary_stat_card.dart';
 import 'meeting_requests_screen.dart';
 import 'search_history_screen.dart';
+import 'staff_directory_screen.dart';
 
 /// Dashboard screen for the Parent role.
 class ParentDashboardScreen extends StatelessWidget {
@@ -100,6 +101,15 @@ class ParentDashboardScreen extends StatelessWidget {
                 ),
                 icon: const Icon(Icons.search),
                 label: const Text('Search History'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const StaffDirectoryScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.badge_outlined),
+                label: const Text('Subject Staff'),
               ),
             ],
           ),

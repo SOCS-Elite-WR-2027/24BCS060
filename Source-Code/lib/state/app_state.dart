@@ -37,6 +37,7 @@ class AppState extends ChangeNotifier {
   final List<ProgressRemark> _remarks;
   final List<Message> _messages;
   final List<MeetingRequest> _meetings;
+  final List<String> _searchHistory = <String>[];
 
   UserRole get role => _role;
   bool get isTeacher => _role == UserRole.teacher;
@@ -51,6 +52,25 @@ class AppState extends ChangeNotifier {
   List<ProgressRemark> get remarks => List<ProgressRemark>.unmodifiable(_remarks);
   List<Message> get messages => List<Message>.unmodifiable(_messages);
   List<MeetingRequest> get meetings => List<MeetingRequest>.unmodifiable(_meetings);
+  List<String> get searchHistory => List<String>.unmodifiable(_searchHistory);
+
+  /// Records a search query in recent history (deduplicated, max 10).
+  void addSearchQuery(String query) {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return;
+    _searchHistory.removeWhere((q) => q.toLowerCase() == trimmed.toLowerCase());
+    _searchHistory.insert(0, trimmed);
+    if (_searchHistory.length > 10) {
+      _searchHistory.removeLast();
+    }
+    notifyListeners();
+  }
+
+  /// Clears all saved search history entries.
+  void clearSearchHistory() {
+    _searchHistory.clear();
+    notifyListeners();
+  }
 
   /// Updates the active role.
   void setRole(UserRole role) {
@@ -76,12 +96,13 @@ class AppState extends ChangeNotifier {
     required String title,
     required String description,
     required DateTime dueDate,
+    String? classId,
   }) {
     _homework.insert(
       0,
       Homework(
         id: 'hw_${DateTime.now().microsecondsSinceEpoch}',
-        classId: SeedData.schoolClass.id,
+        classId: classId ?? SeedData.schoolClass.id,
         subject: subject.trim(),
         title: title.trim(),
         description: description.trim(),
@@ -90,6 +111,38 @@ class AppState extends ChangeNotifier {
         teacherId: SeedData.teacher.id,
       ),
     );
+    notifyListeners();
+  }
+
+  /// Updates an existing homework assignment.
+  void updateHomework({
+    required String id,
+    required String subject,
+    required String title,
+    required String description,
+    required DateTime dueDate,
+    String? classId,
+  }) {
+    final index = _homework.indexWhere((h) => h.id == id);
+    if (index == -1) return;
+    final current = _homework[index];
+    _homework[index] = Homework(
+      id: current.id,
+      classId: classId ?? current.classId,
+      subject: subject.trim(),
+      title: title.trim(),
+      description: description.trim(),
+      dueDate: dueDate,
+      createdAt: current.createdAt,
+      teacherId: current.teacherId,
+      isCompleted: current.isCompleted,
+    );
+    notifyListeners();
+  }
+
+  /// Deletes a homework assignment by ID.
+  void deleteHomework(String id) {
+    _homework.removeWhere((h) => h.id == id);
     notifyListeners();
   }
 
@@ -226,8 +279,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Updates the status of an existing meeting request.
-  void updateMeetingStatus(String id, MeetingRequestStatus status) {
+  /// Updates the status and optionally the date/time or notes of a meeting request.
+  void updateMeetingStatus(
+    String id,
+    MeetingRequestStatus status, {
+    DateTime? requestedDateTime,
+    String? notes,
+  }) {
     final index = _meetings.indexWhere((m) => m.id == id);
     if (index == -1) return;
     final current = _meetings[index];
@@ -236,11 +294,17 @@ class AppState extends ChangeNotifier {
       parentId: current.parentId,
       teacherId: current.teacherId,
       studentId: current.studentId,
-      requestedDateTime: current.requestedDateTime,
+      requestedDateTime: requestedDateTime ?? current.requestedDateTime,
       topic: current.topic,
       status: status,
-      notes: current.notes,
+      notes: notes ?? current.notes,
     );
+    notifyListeners();
+  }
+
+  /// Deletes/cancels a meeting request.
+  void deleteMeetingRequest(String id) {
+    _meetings.removeWhere((m) => m.id == id);
     notifyListeners();
   }
 }
