@@ -2,9 +2,9 @@
 
 ## Download ClassConnect Android APK
 
-- **Latest Release APK (Direct Download):** https://github.com/12Swathi12/classconnect/releases/tag/latest-apk
-- **Build Status (GitHub Actions):** https://github.com/12Swathi12/classconnect/actions
-- **Live Web Preview:** https://12swathi12.github.io/classconnect/
+- **Latest Release APK (Direct Download):** https://github.com/SOCS-Elite-WR-2027/24BCS060/releases/tag/latest-apk
+- **Build Status (GitHub Actions):** https://github.com/SOCS-Elite-WR-2027/24BCS060/actions
+- **Live Web Preview:** https://socs-elite-wr-2027.github.io/24BCS060/
 
 ---
 

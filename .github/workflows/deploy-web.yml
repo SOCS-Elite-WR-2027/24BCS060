@@ -40,7 +40,7 @@ jobs:
         run: flutter test
 
       - name: Build web release
-        run: flutter build web --release --base-href "/classconnect/"
+        run: flutter build web --release --base-href "/24BCS060/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
