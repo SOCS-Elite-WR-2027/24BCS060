@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ecb0b59] - 2026-12-30 11:55:00 IST
+
+- **Progression**: `f323590` --> `282e6b1` --> `ecb0b59`
+- **Old Commit Hash**: `f323590`
+- **New Commit Hash**: `ecb0b59`
+- **Timestamp (IST)**: `2026-12-30 11:55:00 IST`
+- **Commit Message**: `docs(apk): update links and base-href to SOCS-Elite-WR-2027/24BCS060`
+
+### Progression Summary
+Updated `apk/README.md` links (Latest Release APK, GitHub Actions, Live Web Preview) to point to `SOCS-Elite-WR-2027/24BCS060` instead of `12Swathi12/classconnect`.
+Updated `.github/workflows/deploy-web.yml` `--base-href` to `"/24BCS060/"` for correct GitHub Pages routing.
+
+---
+
 ## [f323590] - 2026-12-30 11:39:00 IST
 
 - **Progression**: `ae0837c` --> `1d14b62` --> `85540a4` --> `f323590`
